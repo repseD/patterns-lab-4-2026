@@ -1,5 +1,5 @@
 from .geometry import Point
-from .shapes import Circle, Rectangle, TextLabel
+from .shapes import Circle, Rectangle, Shape, TextLabel
 from .style import Style
 
-__all__ = ["Point", "Style", "Circle", "Rectangle", "TextLabel"]
+__all__ = ["Point", "Style", "Shape", "Circle", "Rectangle", "TextLabel"]

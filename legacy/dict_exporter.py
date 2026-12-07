@@ -1,42 +1,14 @@
-from models import Circle, Rectangle, TextLabel
+from typing import Any
+
+from visitors.export import ExportVisitor
 
 
-def export_to_dict(shapes: tuple[object, ...]) -> list[dict[str, object]]:
+def export_to_dict(shapes: tuple[Any, ...]) -> list[dict[str, Any]]:
     """
-    Ещё одна операция, зависящая от конкретных типов фигур.
+    Совместимый фасад над ExportVisitor.
+
+    Публичный интерфейс функции сохранён для существующего кода и тестов,
+    но внутри больше нет цепочки isinstance: операция вынесена в посетителя.
     """
-    result: list[dict[str, object]] = []
-
-    for shape in shapes:
-        if isinstance(shape, Circle):
-            result.append(
-                {
-                    "type": "circle",
-                    "x": shape.center.x,
-                    "y": shape.center.y,
-                    "radius": shape.radius,
-                }
-            )
-        elif isinstance(shape, Rectangle):
-            result.append(
-                {
-                    "type": "rectangle",
-                    "x": shape.top_left.x,
-                    "y": shape.top_left.y,
-                    "width": shape.width,
-                    "height": shape.height,
-                }
-            )
-        elif isinstance(shape, TextLabel):
-            result.append(
-                {
-                    "type": "text",
-                    "x": shape.position.x,
-                    "y": shape.position.y,
-                    "text": shape.text,
-                }
-            )
-        else:
-            raise TypeError(f"Unsupported shape: {type(shape).__name__}")
-
-    return result
+    visitor = ExportVisitor()
+    return [shape.accept(visitor) for shape in shapes]
