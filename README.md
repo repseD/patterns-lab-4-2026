@@ -213,3 +213,8 @@ Visitor добавляет двойную диспетчеризацию и тр
 становятся скрыто связанными. Prototype оправдан, потому что в предметной
 области естественно возникают повторяющиеся фигуры и пользовательские
 шаблоны, а ручное копирование быстро приводит к дублированию и ошибкам.
+
+
+### История гита:
+- 64de2b3 (HEAD -> feature/lab4, origin/feature/lab4) Added Visitor and Prototype
+- 941332a (origin/main, origin/HEAD, main) Add laboratory assignment 4
